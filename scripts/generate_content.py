@@ -20,6 +20,7 @@ import pathlib
 import random
 import re
 import sys
+import time
 from typing import Any
 
 from validate_content import validate_payload
@@ -173,26 +174,64 @@ def build_new_theme_prompt(
 """.strip()
 
 
+FALLBACK_MODELS = [
+    'gemini-3.5-flash-lite',
+    'gemini-3.6-flash',
+]
+
+
 def call_gemini_json(prompt: str, model: str) -> dict[str, Any]:
     api_key = os.environ.get('GEMINI_API_KEY')
     if not api_key:
         raise RuntimeError('環境変数 GEMINI_API_KEY が設定されていません。')
 
     from google import genai
+    from google.genai import errors as genai_errors
     from google.genai import types
 
     client = genai.Client(api_key=api_key)
-    response = client.models.generate_content(
-        model=model,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type='application/json',
-            temperature=0.85,
-        ),
-    )
-    if not response.text:
-        raise RuntimeError('Gemini API から空の応答が返されました。')
-    return json.loads(extract_json_text(response.text))
+
+    # 指定モデルを最優先し、503/429 時はフォールバックモデルも順に試す
+    model_queue = [model] + [m for m in FALLBACK_MODELS if m != model]
+    last_err: Exception | None = None
+
+    for candidate_model in model_queue:
+        for retry in range(1, 4):
+            try:
+                if candidate_model != model or retry > 1:
+                    print(f'[INFO] モデル {candidate_model} で再試行中 ({retry}/3)...')
+                response = client.models.generate_content(
+                    model=candidate_model,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type='application/json',
+                        temperature=0.85,
+                    ),
+                )
+                if not response.text:
+                    raise RuntimeError('Gemini API から空の応答が返されました。')
+                return json.loads(extract_json_text(response.text))
+            except (genai_errors.ServerError, genai_errors.ClientError) as err:
+                last_err = err
+                msg = str(err)
+                is_transient = ('503' in msg) or ('429' in msg) or ('UNAVAILABLE' in msg) or ('RESOURCE_EXHAUSTED' in msg)
+                is_not_found = ('404' in msg) or ('NOT_FOUND' in msg)
+                if is_not_found:
+                    print(f'[WARN] モデル {candidate_model} は利用不可のため次モデルへ切り替えます', file=sys.stderr)
+                    break
+                if is_transient and retry < 3:
+                    wait_sec = 4 * retry
+                    print(f'[WARN] {candidate_model} が一時混雑 ({retry}/3)。{wait_sec}秒待機して再試行します...', file=sys.stderr)
+                    time.sleep(wait_sec)
+                    continue
+                if is_transient:
+                    print(f'[WARN] {candidate_model} の混雑が続くためフォールバックモデルへ切り替えます', file=sys.stderr)
+                    break
+                raise
+
+    if last_err is not None:
+        raise last_err
+    raise RuntimeError('すべてのモデル試行に失敗しました。')
 
 
 def main() -> int:
