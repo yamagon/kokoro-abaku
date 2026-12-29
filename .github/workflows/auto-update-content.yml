@@ -44,7 +44,7 @@ jobs:
       - name: Gemini API で新しい回答を生成
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
         run: |
           MODE="${{ github.event.inputs.mode || 'refresh-questions' }}"
           THEME_ID="${{ github.event.inputs.theme_id || '' }}"

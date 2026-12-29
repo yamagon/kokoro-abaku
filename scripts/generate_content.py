@@ -205,7 +205,7 @@ def main() -> int:
     )
     parser.add_argument('--theme-id', default='', help='refresh-questions 時の対象テーマID（省略時は自動選択）')
     parser.add_argument('--max-themes', type=int, default=8, help='new-theme 時の最大テーマ数上限')
-    parser.add_argument('--model', default=os.environ.get('GEMINI_MODEL', 'gemini-2.5-flash'), help='使用するGeminiモデル名')
+    parser.add_argument('--model', default=os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash-lite'), help='使用するGeminiモデル名')
     parser.add_argument('--max-retries', type=int, default=2, help='品質ゲート不合格時の自動リトライ回数')
     parser.add_argument('--dry-run', action='store_true', help='ファイルを書き換えずに生成と検証のみ行う')
     args = parser.parse_args()
