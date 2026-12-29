@@ -1,0 +1,117 @@
+name: Build Android App Bundle (Google Play)
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'アプリ表示バージョン名 (例: 1.0.0)'
+        type: string
+        default: '1.0.0'
+      version_code:
+        description: 'Google Play 内部バージョンコード (整数・毎回+1)'
+        type: string
+        default: '1'
+      app_id:
+        description: 'Android Application ID (例: com.kokoroabaku.app)'
+        type: string
+        default: 'com.kokoroabaku.app'
+      remote_manifest_url:
+        description: 'リモート配信 manifest.json のHTTPS URL（空ならこのリポジトリのGitHub Pagesを自動設定）'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@v4
+
+      - name: Node.js 20 セットアップ
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Java 17 (Temurin) セットアップ
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Python 3.12 セットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 配信コンテンツの品質ゲート検証
+        run: python scripts/validate_content.py
+
+      - name: パラメータ解決と Web バンドル生成 (dist-web)
+        env:
+          INPUT_URL: ${{ github.event.inputs.remote_manifest_url }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          if [ -n "$INPUT_URL" ]; then
+            REMOTE_URL="$INPUT_URL"
+          else
+            REMOTE_URL="https://${REPO_OWNER}.github.io/${REPO_NAME}/content/manifest.json"
+          fi
+          echo "Using REMOTE_MANIFEST_URL=$REMOTE_URL"
+          REMOTE_MANIFEST_URL="$REMOTE_URL" python scripts/prepare_web_bundle.py
+
+      - name: Capacitor 依存関係をインストール
+        run: npm install
+
+      - name: Application ID を capacitor.config.json に反映
+        env:
+          APP_ID: ${{ github.event.inputs.app_id || 'com.kokoroabaku.app' }}
+        run: python scripts/configure_android.py --step appid --app-id "$APP_ID"
+
+      - name: Android ネイティブプロジェクトを生成＆同期
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: アプリアイコン＆スプラッシュ画像をAndroid各解像度へ自動生成
+        run: |
+          if [ -f "store-assets/capacitor/icon-only.png" ]; then
+            npx capacitor-assets generate --android --assetPath store-assets/capacitor --iconBackgroundColor '#06050d' --iconBackgroundColorDark '#06050d' --splashBackgroundColor '#06050d' --splashBackgroundColorDark '#06050d'
+          else
+            echo "store-assets/capacitor/icon-only.png が未配置のためデフォルトアイコンを使用します"
+          fi
+
+      - name: Android versionCode / versionName と署名設定を適用
+        env:
+          VERSION_NAME: ${{ github.event.inputs.version_name || '1.0.0' }}
+          VERSION_CODE: ${{ github.event.inputs.version_code || '1' }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: python scripts/configure_android.py --step gradle --version-name "$VERSION_NAME" --version-code "$VERSION_CODE"
+
+      - name: Gradle で Android App Bundle (.aab) とテスト用 APK (.apk) をビルド
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug bundleRelease
+
+      - name: ビルド成果物 (.aab / .apk) をアップロード
+        uses: actions/upload-artifact@v4
+        with:
+          name: kokoro-abaku-android-v${{ github.event.inputs.version_name || '1.0.0' }}-code${{ github.event.inputs.version_code || '1' }}
+          path: |
+            android/app/build/outputs/bundle/release/*.aab
+            android/app/build/outputs/apk/debug/*.apk
+          retention-days: 30

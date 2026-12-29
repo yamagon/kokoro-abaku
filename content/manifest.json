@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "1.0.0",
+  "updatedAt": "2026-12-29T16:40:00+09:00",
+  "testsUrl": "./tests.json",
+  "changelog": "初期4テーマ（全24問・16タイプ）を収録",
+  "themeCount": 4
+}

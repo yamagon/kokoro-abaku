@@ -1,0 +1,19 @@
+{
+  "name": "あなたの心をあばく — DEEP PSYCHE SCAN",
+  "short_name": "心をあばく",
+  "description": "選択式の深層心理テストで、あなたの「表と裏の顔」「禁断の欲求」「無意識のクセ」をあばくダークネオン心理診断アプリ。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06050d",
+  "theme_color": "#06050d",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

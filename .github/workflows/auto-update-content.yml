@@ -1,0 +1,92 @@
+name: Auto Update Psych Content
+
+on:
+  schedule:
+    # 毎週月曜 09:00 JST (00:00 UTC) に自動実行
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '更新モード（既存テーマの回答刷新 or 新テーマ追加）'
+        type: choice
+        default: 'refresh-questions'
+        options:
+          - refresh-questions
+          - new-theme
+      theme_id:
+        description: 'refresh-questions 時の対象テーマID（空なら自動ローテーション）'
+        type: string
+        default: ''
+      auto_publish:
+        description: 'true にするとPRレビューを省略して直接 main へ公開'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@v4
+
+      - name: Python セットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 依存パッケージをインストール
+        run: pip install -r scripts/requirements.txt
+
+      - name: Gemini API で新しい回答を生成
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+        run: |
+          MODE="${{ github.event.inputs.mode || 'refresh-questions' }}"
+          THEME_ID="${{ github.event.inputs.theme_id || '' }}"
+          if [ -n "$THEME_ID" ]; then
+            python scripts/generate_content.py --mode "$MODE" --theme-id "$THEME_ID"
+          else
+            python scripts/generate_content.py --mode "$MODE"
+          fi
+
+      - name: 自動品質ゲート（重複・スコア均衡・安全フィルター）を実行
+        run: python scripts/validate_content.py
+
+      - name: 新バージョン情報を取得
+        id: meta
+        run: |
+          VERSION=$(python -c "import json; print(json.load(open('content/manifest.json', encoding='utf-8'))['contentVersion'])")
+          CHANGELOG=$(python -c "import json; print(json.load(open('content/manifest.json', encoding='utf-8'))['changelog'])")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "changelog=$CHANGELOG" >> "$GITHUB_OUTPUT"
+
+      - name: 直接 main へ公開（auto_publish=true の場合）
+        if: ${{ github.event.inputs.auto_publish == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/manifest.json content/tests.json
+          git commit -m "chore(content): 自動更新 v${{ steps.meta.outputs.version }} - ${{ steps.meta.outputs.changelog }}"
+          git push
+
+      - name: 確認用 Pull Request を自動作成（デフォルト・推奨）
+        if: ${{ github.event.inputs.auto_publish != 'true' }}
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore(content): 自動更新 v${{ steps.meta.outputs.version }}"
+          branch: "auto-content/v${{ steps.meta.outputs.version }}"
+          delete-branch: true
+          title: "✨ 診断データ自動更新 v${{ steps.meta.outputs.version }}: ${{ steps.meta.outputs.changelog }}"
+          body: |
+            ## 自動更新サマリー
+            - **新バージョン**: `v${{ steps.meta.outputs.version }}`
+            - **更新内容**: ${{ steps.meta.outputs.changelog }}
+            - **品質ゲート (`scripts/validate_content.py`)**: ✅ 合格（重複ゼロ・スコア均衡・Google Play安全フィルター通過）
+
+            内容を確認して **Merge pull request** を押すと、GitHub Pages へ自動配信され、Google Play 公開済みアプリ側の次回起動時に自動で最新データが同期されます。

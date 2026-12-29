@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1a1133"/>
+      <stop offset="60%" stop-color="#0b0918"/>
+      <stop offset="100%" stop-color="#05040b"/>
+    </radialGradient>
+    <linearGradient id="neon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ff2e88"/>
+    </linearGradient>
+    <radialGradient id="iris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#9333ea" stop-opacity="0.85"/>
+      <stop offset="85%" stop-color="#1e1038" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#06040f"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#neon)" stroke-width="3" stroke-dasharray="10 12" opacity="0.45"/>
+  <circle cx="256" cy="256" r="158" fill="none" stroke="#a855f7" stroke-width="1.5" opacity="0.3"/>
+  <!-- Outer Eye -->
+  <path d="M72 256 C126 154, 386 154, 440 256 C386 358, 126 358, 72 256 Z" fill="#0d0a1c" stroke="url(#neon)" stroke-width="10" filter="url(#glow)"/>
+  <!-- Iris -->
+  <circle cx="256" cy="256" r="76" fill="url(#iris)" stroke="#00f0ff" stroke-width="3" filter="url(#glow)"/>
+  <!-- Scan Ring -->
+  <circle cx="256" cy="256" r="52" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 8" opacity="0.7"/>
+  <!-- Pupil -->
+  <circle cx="256" cy="256" r="24" fill="#05030a"/>
+  <circle cx="272" cy="238" r="9" fill="#ffffff" opacity="0.9"/>
+  <circle cx="238" cy="272" r="4" fill="#00f0ff" opacity="0.85"/>
+  <!-- Heartbeat / Scan Line -->
+  <path d="M56 256 L146 256 L172 218 L198 296 L222 256 L290 256 L316 210 L342 302 L368 256 L456 256" fill="none" stroke="#ff2e88" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" filter="url(#glow)"/>
+</svg>

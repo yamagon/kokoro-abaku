@@ -1,0 +1,29 @@
+{
+  "appId": "com.kokoroabaku.app",
+  "appName": "あなたの心をあばく",
+  "webDir": "dist-web",
+  "backgroundColor": "#06050d",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#06050d",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "launchAutoHide": true,
+      "backgroundColor": "#06050d",
+      "androidSplashResourceName": "splash",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#06050d",
+      "overlaysWebView": false
+    }
+  }
+}

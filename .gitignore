@@ -1,0 +1,10 @@
+node_modules/
+dist-web/
+android/
+_site/
+*.jks
+*.keystore
+keystore.properties
+.DS_Store
+__pycache__/
+*.pyc
