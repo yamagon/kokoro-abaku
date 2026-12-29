@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "1.0.0",
-  "updatedAt": "2026-12-29T16:40:00+09:00",
+  "contentVersion": "1.0.1",
+  "updatedAt": "2026-12-29T20:55:47+09:00",
   "axesMeta": [
     {
       "key": "logic",
@@ -508,237 +508,235 @@
       "questions": [
         {
           "id": "desire-q1",
-          "prompt": "暗闇の中に4つの扉がある。どれか一つだけ開けるとしたら、あなたの指が自然に伸びるのは？",
-          "hesitationInsight": "最初の直感で少し迷いましたね。「本当に欲しいもの」を選ぶことに小さな罪悪感があるのかもしれません。",
+          "prompt": "漆黒の密室で手渡されたカプセル。それを飲めばあなたの「隠された本性」が世界の全モニターに映し出されるという。直感的にどう動く？",
+          "hesitationInsight": "見られたくない恐怖と、世界の視線を浴びたい渇望の間で激しく揺れていますね。",
           "options": [
             {
-              "label": "潮風と静寂だけが漂い、誰の足音もしない硝子の扉",
-              "scores": {
-                "escapist": 3
-              },
-              "axes": {
-                "guard": 22,
-                "instinct": 18,
-                "empathy": 18,
-                "logic": 12,
-                "desire": 14
-              }
-            },
-            {
-              "label": "眩しいスポットライトと歓声が漏れる、黄金の扉",
-              "scores": {
-                "spotlight": 3
-              },
-              "axes": {
-                "desire": 25,
-                "instinct": 18,
-                "empathy": 14,
-                "logic": 10,
-                "guard": 12
-              }
-            },
-            {
-              "label": "温かい鼓動が聞こえ、たった一人だけが待つ深紅の扉",
-              "scores": {
-                "devotion": 3
-              },
-              "axes": {
-                "empathy": 24,
-                "desire": 25,
-                "instinct": 18,
-                "guard": 12,
-                "logic": 6
-              }
-            },
-            {
-              "label": "重い鎖が巻かれ、すべての鍵を自分が握っている鉄の扉",
+              "label": "モニターの電源コードを即座に引き抜き、状況を完全に我が手で制圧する",
               "scores": {
                 "sovereign": 3
               },
               "axes": {
-                "logic": 22,
-                "desire": 24,
+                "logic": 24,
+                "instinct": 10,
                 "guard": 20,
-                "instinct": 14,
-                "empathy": 4
+                "desire": 12,
+                "empathy": 8
+              }
+            },
+            {
+              "label": "カプセルを半分に割り、たった一人の大切な人とだけ運命を分かち合う",
+              "scores": {
+                "devotion": 3
+              },
+              "axes": {
+                "logic": 10,
+                "instinct": 20,
+                "guard": 8,
+                "desire": 22,
+                "empathy": 20
+              }
+            },
+            {
+              "label": "こんな不条理なゲームから抜け出すため、誰もいない非常口へと走り出す",
+              "scores": {
+                "escapist": 3
+              },
+              "axes": {
+                "logic": 12,
+                "instinct": 18,
+                "guard": 15,
+                "desire": 20,
+                "empathy": 10
+              }
+            },
+            {
+              "label": "一瞬躊躇うが、我が人生の最高傑作を全人類に見せつけるチャンスだと微笑む",
+              "scores": {
+                "spotlight": 3
+              },
+              "axes": {
+                "logic": 8,
+                "instinct": 22,
+                "guard": 6,
+                "desire": 25,
+                "empathy": 10
               }
             }
           ]
         },
         {
           "id": "desire-q2",
-          "prompt": "SNSや日常の中で、ふと他人の姿を見て「胸がチクッとする瞬間」に一番近いのは？",
-          "hesitationInsight": "嫉妬のトリガーで手が止まりました。人が最も嫉妬する対象こそ、自分が一番渇望しているものです。",
+          "prompt": "真夜中の高層ビルの屋上、冷たい風が吹き抜ける。あなたが今一番背負いたくない、しかし逃れられないプレッシャーの正体とは？",
+          "hesitationInsight": "背負う重圧に耐えながらも、心のどこかで限界点を模索している状態です。",
           "options": [
             {
-              "label": "自分の提案や段取りを飛ばされ、勝手に話を進められたとき",
-              "scores": {
-                "sovereign": 3
-              },
-              "axes": {
-                "logic": 24,
-                "desire": 22,
-                "guard": 18,
-                "instinct": 14,
-                "empathy": 6
-              }
-            },
-            {
-              "label": "大切な人が、自分以外の誰かと心から楽しそうに笑っているとき",
+              "label": "愛する人の心が自分から離れていき、孤独の闇に放り出される不安",
               "scores": {
                 "devotion": 3
               },
               "axes": {
-                "desire": 25,
-                "empathy": 22,
-                "instinct": 18,
-                "guard": 14,
-                "logic": 6
+                "logic": 8,
+                "instinct": 22,
+                "guard": 12,
+                "desire": 21,
+                "empathy": 25
               }
             },
             {
-              "label": "自分より実力がなさそうな人が、大勢から称賛されているとき",
+              "label": "予測不能なトラブルによって、築き上げた秩序が崩壊するリスク",
               "scores": {
-                "spotlight": 3,
-                "sovereign": 1
+                "sovereign": 3
               },
               "axes": {
-                "desire": 25,
-                "logic": 14,
-                "instinct": 18,
-                "guard": 14,
-                "empathy": 10
+                "logic": 25,
+                "instinct": 8,
+                "guard": 24,
+                "desire": 10,
+                "empathy": 6
               }
             },
             {
-              "label": "場所や肩書きに縛られず、軽やかに海外や旅先を渡り歩く人を見たとき",
+              "label": "周囲からの「期待通りの優等生」という仮面を剥ぎ取られる恐怖",
+              "scores": {
+                "spotlight": 3
+              },
+              "axes": {
+                "logic": 10,
+                "instinct": 15,
+                "guard": 22,
+                "desire": 20,
+                "empathy": 12
+              }
+            },
+            {
+              "label": "明日からも変わらず満員電車に揺られ、同じ日常を繰り返す呪縛",
               "scores": {
                 "escapist": 3
               },
               "axes": {
-                "instinct": 22,
-                "desire": 20,
+                "logic": 15,
+                "instinct": 12,
                 "guard": 18,
-                "empathy": 14,
-                "logic": 10
+                "desire": 24,
+                "empathy": 10
               }
             }
           ]
         },
         {
           "id": "desire-q3",
-          "prompt": "もし魔法の契約で「たった一つだけ禁断の能力」を手に入れられるなら、どれを選ぶ？",
-          "hesitationInsight": "願望の優先順位で迷いが出ました。頭で考える「正しい願い」と、心が叫ぶ願いが違っているようです。",
+          "prompt": "古い書斎で見つけた黒い表紙のノート。ページをめくると、あなたの過去の秘密がすべて細かく記録されていた。どう感じる？",
+          "hesitationInsight": "自分の内面を暴かれることへの防衛本能と、深い部分まで理解してほしい欲求が交錯しています。",
           "options": [
             {
-              "label": "一度会った人の記憶から、自分の存在が一生消えなくなる魅力",
-              "scores": {
-                "spotlight": 3
-              },
-              "axes": {
-                "desire": 25,
-                "instinct": 20,
-                "empathy": 12,
-                "guard": 10,
-                "logic": 12
-              }
-            },
-            {
-              "label": "たった一人の心の中だけを完全に覗き、決して離れさせない絆",
+              "label": "自分以上に自分のすべてを知るその存在の正体に、猛烈な執着を覚える",
               "scores": {
                 "devotion": 3
               },
               "axes": {
-                "empathy": 25,
-                "desire": 25,
-                "guard": 14,
-                "instinct": 16,
-                "logic": 6
+                "logic": 12,
+                "instinct": 23,
+                "guard": 10,
+                "desire": 22,
+                "empathy": 21
               }
             },
             {
-              "label": "望んだ瞬間に、誰にも追跡されない異世界へ移動できる鍵",
+              "label": "こんなドラマチックな人生の主人公だったのかと、どこか酔いしれる",
               "scores": {
-                "escapist": 3
+                "spotlight": 3
               },
               "axes": {
-                "guard": 22,
-                "instinct": 22,
-                "desire": 18,
-                "empathy": 14,
-                "logic": 10
+                "logic": 9,
+                "instinct": 21,
+                "guard": 7,
+                "desire": 23,
+                "empathy": 11
               }
             },
             {
-              "label": "これから起きる不測の事態を、すべて事前に書き換えられる力",
+              "label": "誰がこの情報を集めたのか、筆跡と動機を冷静に分析して特定を急ぐ",
               "scores": {
                 "sovereign": 3
               },
               "axes": {
-                "logic": 24,
-                "desire": 24,
-                "guard": 20,
-                "instinct": 12,
-                "empathy": 4
+                "logic": 25,
+                "instinct": 10,
+                "guard": 21,
+                "desire": 14,
+                "empathy": 7
+              }
+            },
+            {
+              "label": "過去の足跡なんてすべて消し去り、今すぐ名前のない旅に出たくなる",
+              "scores": {
+                "escapist": 3
+              },
+              "axes": {
+                "logic": 11,
+                "instinct": 19,
+                "guard": 16,
+                "desire": 25,
+                "empathy": 9
               }
             }
           ]
         },
         {
           "id": "desire-q4",
-          "prompt": "真夜中のオークションで「買えるはずのないチケット」が並んでいる。全財産をはたいても欲しいのは？",
-          "hesitationInsight": "無防備な欲求の選択でためらいがありました。誰にも言えない密かなご褒美がそこにあります。",
+          "prompt": "目の前で大切なガラスの工芸品が床に落ちて粉々に砕け散った。その瞬間、あなたの胸の内で弾けた黒い感情の正体は？",
+          "hesitationInsight": "アクシデントに直面した時の本音が、あなたの隠された衝動を露わにしています。",
           "options": [
             {
-              "label": "愛する人と世界から隔絶されて過ごす、二人きりの永久スイート券",
-              "scores": {
-                "devotion": 3
-              },
-              "axes": {
-                "empathy": 24,
-                "desire": 25,
-                "instinct": 20,
-                "guard": 10,
-                "logic": 4
-              }
-            },
-            {
-              "label": "ゲームの盤面を裏側から操れる、非公開の特等席パス",
+              "label": "なぜあの時あそこに配置しなかったのかと、自分の計算ミスを厳しく糾弾する",
               "scores": {
                 "sovereign": 3
               },
               "axes": {
-                "logic": 25,
-                "guard": 20,
-                "desire": 18,
-                "instinct": 8,
+                "logic": 24,
+                "instinct": 9,
+                "guard": 23,
+                "desire": 11,
                 "empathy": 8
               }
             },
             {
-              "label": "名前も経歴も白紙のパスポートと、行き先未定の片道切符",
+              "label": "散らかった破片のように、自分もこのまま形をなくして溶けてしまいたい",
               "scores": {
                 "escapist": 3
               },
               "axes": {
-                "instinct": 24,
-                "guard": 20,
-                "desire": 18,
-                "empathy": 14,
-                "logic": 8
+                "logic": 10,
+                "instinct": 20,
+                "guard": 17,
+                "desire": 23,
+                "empathy": 12
               }
             },
             {
-              "label": "かつて自分を軽く見た人々の前で、圧倒的な喝采を浴びる舞台券",
+              "label": "二人だけの思い出が詰まった品だったのに、と深い喪失感と怒りに震える",
               "scores": {
-                "spotlight": 3,
-                "sovereign": 1
+                "devotion": 3
               },
               "axes": {
-                "desire": 24,
-                "instinct": 20,
-                "logic": 14,
-                "guard": 14,
+                "logic": 9,
+                "instinct": 21,
+                "guard": 10,
+                "desire": 20,
+                "empathy": 24
+              }
+            },
+            {
+              "label": "破片に反射する自分の姿が美しく見え、周囲の視線を集めたくなる",
+              "scores": {
+                "spotlight": 3
+              },
+              "axes": {
+                "logic": 8,
+                "instinct": 24,
+                "guard": 8,
+                "desire": 22,
                 "empathy": 10
               }
             }
@@ -746,118 +744,118 @@
         },
         {
           "id": "desire-q5",
-          "prompt": "あなたが「これだけは絶対に手放したくない」と執着している聖域は？",
-          "hesitationInsight": "守りたいものの選択で時間がかかりましたね。それがあなたの心の「一番柔らかい急所」です。",
+          "prompt": "深い霧に包まれた夜の遊園地。動かない観覧車のゴンドラで、あなたは何を考えている？",
+          "hesitationInsight": "閉ざされた空間と孤独の中で、心の奥底にある本当の願いが浮き彫りになっています。",
           "options": [
             {
-              "label": "誰にも代替できない「自分だけの特別さ」と誇り",
+              "label": "いつかはこの霧を晴らし、一番高い場所からスポットライトを浴びたい",
               "scores": {
                 "spotlight": 3
               },
               "axes": {
+                "logic": 11,
+                "instinct": 19,
+                "guard": 9,
                 "desire": 24,
-                "guard": 18,
-                "logic": 14,
-                "instinct": 16,
                 "empathy": 10
               }
             },
             {
-              "label": "誰の指図も受けず、好きなときにどこへでも行ける身軽さ",
-              "scores": {
-                "escapist": 3
-              },
-              "axes": {
-                "guard": 24,
-                "instinct": 20,
-                "logic": 14,
-                "desire": 16,
-                "empathy": 10
-              }
-            },
-            {
-              "label": "状況を自分の手で握り、先を見通せる揺るぎない主導権",
+              "label": "この遊園地の運営システムをハッキングし、自分の意のままに再起動させる",
               "scores": {
                 "sovereign": 3
               },
               "axes": {
-                "logic": 24,
-                "guard": 24,
-                "desire": 20,
-                "instinct": 10,
-                "empathy": 6
+                "logic": 25,
+                "instinct": 11,
+                "guard": 22,
+                "desire": 13,
+                "empathy": 7
               }
             },
             {
-              "label": "「何があっても味方」と信じられる、唯一無二の特別な関係",
+              "label": "現実世界から完全に切り離されたこの場所で、永遠に眠り続けたい",
+              "scores": {
+                "escapist": 3
+              },
+              "axes": {
+                "logic": 12,
+                "instinct": 17,
+                "guard": 19,
+                "desire": 23,
+                "empathy": 11
+              }
+            },
+            {
+              "label": "もしここで世界が終わりに近づいても、腕を組む相手の体温だけを感じていたい",
               "scores": {
                 "devotion": 3
               },
               "axes": {
-                "empathy": 25,
-                "desire": 24,
-                "instinct": 16,
-                "guard": 14,
-                "logic": 6
+                "logic": 7,
+                "instinct": 22,
+                "guard": 11,
+                "desire": 21,
+                "empathy": 25
               }
             }
           ]
         },
         {
           "id": "desire-q6",
-          "prompt": "最後に直感で選んでください。今のあなたに一番効きそうな「禁断のエリクサー」は？",
-          "hesitationInsight": "最後の直感選択に迷いが出ました。理性が「それは危険だ」とブレーキをかけた瞬間です。",
+          "prompt": "深夜の鏡に向かって「本当の望みを言いなさい」と声が響く。あなたが自分の内側の最も深い場所に下すジャッジは？",
+          "hesitationInsight": "最後の選択で、理性と本能のどちらを優先すべきか深く思い悩んでいますね。",
           "options": [
             {
-              "label": "【掌握】— すべての不確実性を消し去り、秩序をもたらす一滴",
-              "scores": {
-                "sovereign": 3
-              },
-              "axes": {
-                "logic": 24,
-                "guard": 22,
-                "desire": 22,
-                "instinct": 10,
-                "empathy": 6
-              }
-            },
-            {
-              "label": "【独占】— 求める相手の視線を永遠に独り占めする一滴",
-              "scores": {
-                "devotion": 3
-              },
-              "axes": {
-                "desire": 25,
-                "empathy": 24,
-                "instinct": 20,
-                "guard": 12,
-                "logic": 4
-              }
-            },
-            {
-              "label": "【喝采】— 歩くだけで人々の羨望を集め続ける一滴",
-              "scores": {
-                "spotlight": 3
-              },
-              "axes": {
-                "desire": 25,
-                "instinct": 20,
-                "empathy": 12,
-                "guard": 10,
-                "logic": 12
-              }
-            },
-            {
-              "label": "【無重力】— あらゆる義務やしがらみの重力を断つ一滴",
+              "label": "すべての役割と責任をかなぐり捨てて、誰にも見つからない星の彼方へ消える",
               "scores": {
                 "escapist": 3
               },
               "axes": {
-                "guard": 24,
-                "instinct": 22,
-                "desire": 18,
-                "empathy": 14,
-                "logic": 8
+                "logic": 14,
+                "instinct": 16,
+                "guard": 18,
+                "desire": 25,
+                "empathy": 8
+              }
+            },
+            {
+              "label": "世界のすべてを敵に回しても、たった一人の魂と完全に融合して溺れ合う",
+              "scores": {
+                "devotion": 3
+              },
+              "axes": {
+                "logic": 6,
+                "instinct": 25,
+                "guard": 8,
+                "desire": 24,
+                "empathy": 25
+              }
+            },
+            {
+              "label": "世界中の主役になり、絶賛と熱狂の渦の中心で永遠に輝き続けたい",
+              "scores": {
+                "spotlight": 3
+              },
+              "axes": {
+                "logic": 7,
+                "instinct": 23,
+                "guard": 5,
+                "desire": 25,
+                "empathy": 9
+              }
+            },
+            {
+              "label": "あらゆる事象を完璧に予測し、誰にも侵されない絶対的王座に君臨する",
+              "scores": {
+                "sovereign": 3
+              },
+              "axes": {
+                "logic": 25,
+                "instinct": 10,
+                "guard": 25,
+                "desire": 15,
+                "empathy": 5
               }
             }
           ]

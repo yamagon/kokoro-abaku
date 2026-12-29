@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "1.0.0",
-  "updatedAt": "2026-12-29T16:40:00+09:00",
+  "contentVersion": "1.0.1",
+  "updatedAt": "2026-12-29T20:55:47+09:00",
   "testsUrl": "./tests.json",
-  "changelog": "初期4テーマ（全24問・16タイプ）を収録",
+  "changelog": "ダークネオン調の深層心理テストアプリ向けに、既存モチーフと完全に重複しない完全新規の禁断の欲求スキャン問題を作成しました。",
   "themeCount": 4
 }
